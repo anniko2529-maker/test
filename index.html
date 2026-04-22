@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Environmental Performance Q1 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=Kanit:wght@300;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-deep:#0d5c3a; --green-mid:#1a8a58; --green-bright:#27c47a;
+  --green-light:#6eefb2; --teal:#00c9a7; --sky:#00b4d8;
+  --gold:#f4c430; --orange:#ff7043; --dark:#0a1f14; --white:#ffffff;
+  --card-bg:rgba(255,255,255,0.055);
+  --actual:#27c47a; --le-col:#00c9a7; --tgt-col:#f4c430;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--dark);
+  background-image:
+    radial-gradient(ellipse at 8% 15%,rgba(13,92,58,.55) 0%,transparent 50%),
+    radial-gradient(ellipse at 92% 85%,rgba(0,180,216,.22) 0%,transparent 50%),
+    radial-gradient(ellipse at 50% 50%,rgba(26,138,88,.14) 0%,transparent 70%);
+  font-family:'Sarabun',sans-serif;
+  color:var(--white);
+  min-height:100vh;
+  padding:40px 20px 70px;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(39,196,122,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(39,196,122,.04) 1px,transparent 1px);
+  background-size:60px 60px;pointer-events:none;z-index:0;
+}
+.container{max-width:1100px;margin:0 auto;position:relative;z-index:1;}
+
+/* HEADER */
+.header{text-align:center;margin-bottom:42px;animation:fadeDown .8s ease both;}
+.badge{display:inline-block;background:linear-gradient(135deg,var(--green-mid),var(--teal));color:var(--white);font-family:'Kanit',sans-serif;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;padding:6px 20px;border-radius:100px;margin-bottom:16px;}
+.header h1{font-family:'Kanit',sans-serif;font-size:clamp(26px,5vw,50px);font-weight:900;line-height:1.1;background:linear-gradient(135deg,#fff 0%,var(--green-light) 60%,var(--teal) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;}
+.header .subtitle{font-size:14px;color:rgba(255,255,255,.5);letter-spacing:1px;}
+.header .divider{width:80px;height:3px;background:linear-gradient(90deg,var(--green-bright),var(--teal));margin:14px auto 0;border-radius:10px;}
+
+/* KPI CARDS */
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:34px;animation:fadeUp .8s .2s ease both;}
+.kpi-card{background:var(--card-bg);border:1px solid rgba(39,196,122,.15);border-radius:16px;padding:17px 13px;text-align:center;backdrop-filter:blur(10px);position:relative;overflow:hidden;transition:transform .3s,border-color .3s;}
+.kpi-card:hover{transform:translateY(-4px);border-color:rgba(39,196,122,.4);}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:16px 16px 0 0;}
+.kpi-card.sox::before{background:linear-gradient(90deg,#27c47a,#6eefb2);}
+.kpi-card.nox::before{background:linear-gradient(90deg,#00b4d8,#00c9a7);}
+.kpi-card.voc::before{background:linear-gradient(90deg,#f4c430,#ff9800);}
+.kpi-card.waste::before{background:linear-gradient(90deg,#ff7043,#e91e63);}
+.kpi-card.spill::before{background:linear-gradient(90deg,#7c4dff,#448aff);}
+.kpi-icon{font-size:21px;margin-bottom:6px;}
+.kpi-label{font-size:10px;color:rgba(255,255,255,.5);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;font-family:'Kanit',sans-serif;}
+.kpi-value{font-family:'Kanit',sans-serif;font-size:21px;font-weight:700;color:var(--white);line-height:1;}
+.kpi-unit{font-size:10px;color:rgba(255,255,255,.38);margin-top:3px;}
+.kpi-badge{font-size:11px;margin-top:5px;padding:2px 9px;border-radius:20px;font-weight:600;display:inline-block;}
+.good{background:rgba(39,196,122,.18);color:var(--green-bright);}
+.over{background:rgba(255,112,67,.18);color:#ff7043;}
+
+/* SECTION */
+.section{background:var(--card-bg);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:24px 26px 22px;margin-bottom:22px;backdrop-filter:blur(10px);animation:fadeUp .8s ease both;}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px;}
+.section-title{display:flex;align-items:center;gap:9px;}
+.section-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;}
+.section-title h2{font-family:'Kanit',sans-serif;font-size:17px;font-weight:700;}
+.unit-tag{font-size:11px;color:rgba(255,255,255,.38);background:rgba(255,255,255,.07);padding:2px 9px;border-radius:20px;}
+
+/* YTD COMPARISON PANEL */
+.ytd-panel{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:16px 18px;margin-bottom:16px;align-items:start;}
+.ytd-div{width:1px;background:rgba(255,255,255,.09);align-self:stretch;margin:0 10px;}
+.ytd-col{text-align:center;padding:0 4px;}
+.ytd-lbl{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:6px;font-family:'Kanit',sans-serif;}
+.ytd-val{font-family:'Kanit',sans-serif;font-size:22px;font-weight:700;line-height:1;}
+.ytd-sub{font-size:10px;color:rgba(255,255,255,.3);margin-top:3px;}
+.ytd-badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;margin-top:6px;}
+.prog-track{height:5px;background:rgba(255,255,255,.09);border-radius:10px;margin-top:8px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:10px;animation:growWidth 1.5s cubic-bezier(.25,1,.5,1) both;}
+
+/* LE vs TGT CHIPS */
+.chips-row{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+.chip{flex:1;min-width:110px;background:rgba(0,0,0,.22);border-radius:10px;padding:11px 12px;border:1px solid rgba(255,255,255,.07);}
+.chip-lbl{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.38);font-family:'Kanit',sans-serif;margin-bottom:4px;}
+.chip-val{font-family:'Kanit',sans-serif;font-size:16px;font-weight:700;}
+.chip-sub{font-size:10px;color:rgba(255,255,255,.28);margin-top:2px;}
+.chip-diff{font-size:11px;font-weight:700;margin-top:4px;}
+.chip-hdr{font-size:11px;color:rgba(255,255,255,.35);letter-spacing:.5px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.07);}
+
+/* MONTHLY BARS */
+.chart-row{display:flex;align-items:center;gap:8px;margin-bottom:11px;}
+.m-tag{width:36px;font-family:'Kanit',sans-serif;font-size:13px;font-weight:500;color:rgba(255,255,255,.6);text-align:right;flex-shrink:0;}
+.bars-wrap{flex:1;display:flex;flex-direction:column;gap:4px;}
+.bar-row{display:flex;align-items:center;gap:7px;height:23px;}
+.bar-fill{height:100%;border-radius:4px;min-width:4px;animation:growWidth 1.4s cubic-bezier(.25,1,.5,1) both;}
+.bv-label{font-size:11px;color:rgba(255,255,255,.5);white-space:nowrap;min-width:60px;}
+.m-total{min-width:80px;text-align:right;padding-left:6px;}
+.m-tot{font-family:'Kanit',sans-serif;font-size:13px;font-weight:700;}
+.m-pct{font-size:10px;color:rgba(255,255,255,.32);}
+.tgt-line{padding-left:44px;margin-top:8px;}
+.dashed-bar{height:3px;background:repeating-linear-gradient(90deg,var(--gold) 0,var(--gold) 7px,transparent 7px,transparent 12px);border-radius:2px;position:relative;}
+.dashed-bar::after{content:attr(data-label);position:absolute;right:0;top:-13px;font-size:10px;color:var(--gold);font-weight:600;white-space:nowrap;}
+
+/* LEGEND */
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.06);}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,.48);}
+.l-sw{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
+
+/* SPILL */
+.zero-card{display:flex;align-items:center;gap:14px;padding:20px;background:rgba(39,196,122,.08);border:1px solid rgba(39,196,122,.25);border-radius:14px;}
+.zero-icon{font-size:36px;}
+.zero-text h3{font-family:'Kanit',sans-serif;font-size:20px;color:var(--green-bright);font-weight:700;}
+.zero-text p{font-size:13px;color:rgba(255,255,255,.5);margin-top:3px;}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+@media(max-width:700px){.two-col{grid-template-columns:1fr;}}
+
+/* FOOTER */
+.footer{text-align:center;margin-top:38px;font-size:12px;color:rgba(255,255,255,.22);letter-spacing:.5px;}
+.footer strong{color:rgba(255,255,255,.4);}
+
+/* ANIMATIONS */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes growWidth{from{width:0 !important;}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="badge">🌿 TOP Group Environmental Dashboard</div>
+  <h1>ENVIRONMENTAL PERFORMANCE<br>Q1 2026</h1>
+  <p class="subtitle">January – March 2026 &nbsp;|&nbsp; Actual YTD &nbsp;vs&nbsp; LE 2026 &nbsp;vs&nbsp; Annual Target</p>
+  <div class="divider"></div>
+</div>
+
+<!-- KPI SUMMARY -->
+<div class="kpi-row">
+  <div class="kpi-card sox"><div class="kpi-icon">🏭</div><div class="kpi-label">SOx Emissions</div><div class="kpi-value">1,986</div><div class="kpi-unit">ตัน (Q1 YTD)</div><div class="kpi-badge good">22.5% of YTD Tgt</div></div>
+  <div class="kpi-card nox"><div class="kpi-icon">💨</div><div class="kpi-label">NOx Emissions</div><div class="kpi-value">1,098</div><div class="kpi-unit">ตัน (Q1 YTD)</div><div class="kpi-badge good">23.5% of YTD Tgt</div></div>
+  <div class="kpi-card voc"><div class="kpi-icon">🌫️</div><div class="kpi-label">VOCs Emissions</div><div class="kpi-value">305.7</div><div class="kpi-unit">ตัน (Q1 YTD)</div><div class="kpi-badge good">23.5% of YTD Tgt</div></div>
+  <div class="kpi-card waste"><div class="kpi-icon">♻️</div><div class="kpi-label">Total Waste</div><div class="kpi-value">1,501</div><div class="kpi-unit">ตัน (Q1 YTD)</div><div class="kpi-badge good">14.1% of YTD Tgt</div></div>
+  <div class="kpi-card spill"><div class="kpi-icon">🛡️</div><div class="kpi-label">Chemical Spill</div><div class="kpi-value">0</div><div class="kpi-unit">ครั้ง (Q1)</div><div class="kpi-badge good">✓ ตามเป้าหมาย</div></div>
+</div>
+
+<!-- SOx -->
+<div class="section" style="animation-delay:.25s">
+  <div class="section-header">
+    <div class="section-title">
+      <div class="section-dot" style="background:#27c47a;box-shadow:0 0 8px #27c47a88;"></div>
+      <h2>SOx Emissions — กำมะถันไดออกไซด์</h2>
+      <span class="unit-tag">ตัน/ปี</span>
+    </div>
+  </div>
+  <div class="ytd-panel" id="ytd-sox"></div>
+  <div class="chips-row" id="chips-sox"></div>
+  <div id="chart-sox"></div>
+  <div class="legend">
+    <div class="legend-item"><div class="l-sw" style="background:#27c47a;"></div>TOP</div>
+    <div class="legend-item"><div class="l-sw" style="background:#00b4d8;"></div>TLB</div>
+  </div>
+</div>
+
+<!-- NOx -->
+<div class="section" style="animation-delay:.35s">
+  <div class="section-header">
+    <div class="section-title">
+      <div class="section-dot" style="background:#00b4d8;box-shadow:0 0 8px #00b4d888;"></div>
+      <h2>NOx Emissions — ไนโตรเจนออกไซด์</h2>
+      <span class="unit-tag">ตัน/ปี</span>
+    </div>
+  </div>
+  <div class="ytd-panel" id="ytd-nox"></div>
+  <div class="chips-row" id="chips-nox"></div>
+  <div id="chart-nox"></div>
+  <div class="legend">
+    <div class="legend-item"><div class="l-sw" style="background:#27c47a;"></div>TOP</div>
+    <div class="legend-item"><div class="l-sw" style="background:#00b4d8;"></div>TLB</div>
+    <div class="legend-item"><div class="l-sw" style="background:#f4c430;"></div>TPX</div>
+    <div class="legend-item"><div class="l-sw" style="background:#ff7043;"></div>LABIX</div>
+    <div class="legend-item"><div class="l-sw" style="background:#7c4dff;"></div>TOPSPP</div>
+  </div>
+</div>
+
+<!-- VOCs -->
+<div class="section" style="animation-delay:.45s">
+  <div class="section-header">
+    <div class="section-title">
+      <div class="section-dot" style="background:#f4c430;box-shadow:0 0 8px #f4c43088;"></div>
+      <h2>VOCs Emissions — สารอินทรีย์ระเหยง่าย</h2>
+      <span class="unit-tag">ตัน/ปี</span>
+    </div>
+  </div>
+  <div class="ytd-panel" id="ytd-voc"></div>
+  <div class="chips-row" id="chips-voc"></div>
+  <div id="chart-voc"></div>
+  <div class="legend">
+    <div class="legend-item"><div class="l-sw" style="background:#27c47a;"></div>TOP</div>
+    <div class="legend-item"><div class="l-sw" style="background:#00b4d8;"></div>TLB</div>
+    <div class="legend-item"><div class="l-sw" style="background:#f4c430;"></div>TPX</div>
+    <div class="legend-item"><div class="l-sw" style="background:#ff7043;"></div>LABIX</div>
+    <div class="legend-item"><div class="l-sw" style="background:#7c4dff;"></div>TOPSPP</div>
+  </div>
+</div>
+
+<!-- Waste two-col -->
+<div class="two-col">
+  <div class="section" style="animation-delay:.55s">
+    <div class="section-header">
+      <div class="section-title">
+        <div class="section-dot" style="background:#ff7043;box-shadow:0 0 8px #ff704388;"></div>
+        <h2>Total Waste Generation</h2><span class="unit-tag">ตัน</span>
+      </div>
+    </div>
+    <div class="ytd-panel" id="ytd-waste"></div>
+    <div id="chart-waste"></div>
+  </div>
+  <div class="section" style="animation-delay:.6s">
+    <div class="section-header">
+      <div class="section-title">
+        <div class="section-dot" style="background:#e91e63;box-shadow:0 0 8px #e91e6388;"></div>
+        <h2>Waste for Direct Disposal</h2><span class="unit-tag">ตัน</span>
+      </div>
+    </div>
+    <div class="ytd-panel" id="ytd-waste-direct"></div>
+    <div id="chart-waste-direct"></div>
+  </div>
+</div>
+
+<!-- Spill -->
+<div class="section" style="animation-delay:.65s">
+  <div class="section-header">
+    <div class="section-title">
+      <div class="section-dot" style="background:#7c4dff;box-shadow:0 0 8px #7c4dff88;"></div>
+      <h2>Chemical Spill — การรั่วไหลของสารเคมี</h2>
+    </div>
+    <span style="font-size:12px;color:rgba(255,255,255,.4);">Target: <strong style="color:#f4c430;">0 ครั้ง</strong></span>
+  </div>
+  <div class="zero-card">
+    <div class="zero-icon">✅</div>
+    <div class="zero-text">
+      <h3>0 Spill Incidents — ไม่มีการรั่วไหล</h3>
+      <p>Q1 2026 (ม.ค. – มี.ค.) | ทุกบริษัทในกลุ่ม TOP Group ปฏิบัติตามเป้าหมาย</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer"><strong>TOP Group Environmental Performance Report</strong> &nbsp;|&nbsp; Q1 2026 &nbsp;|&nbsp; Data: CMM 2026 R1</div>
+
+</div><!-- /container -->
+
+<script>
+const MONTHS = ['Jan','Feb','Mar'];
+const Q = 3;
+
+const CFG = {
+  sox: {
+    stacked:true,
+    data:{ TOP:[622.30,482.37,520.99], TLB:[127.58,116.38,116.55] },
+    colors:{ TOP:'#27c47a', TLB:'#00b4d8' },
+    annTarget:8830,
+    leByCompany:{ TOP:7108.66, TLB:1416.51 },
+    tgtByCompany:{ TOP:7428, TLB:1402 }
+  },
+  nox:{
+    stacked:true,
+    data:{ TOP:[93.61,76.75,85.41], TLB:[14.23,13.50,13.77], TPX:[3.92,3.33,3.87], LABIX:[3.65,3.29,3.65], TOPSPP:[261.92,240.25,276.79] },
+    colors:{ TOP:'#27c47a', TLB:'#00b4d8', TPX:'#f4c430', LABIX:'#ff7043', TOPSPP:'#7c4dff' },
+    annTarget:4665.17,
+    leByCompany:{ TOP:1043.17, TLB:163.51, TPX:47.62, LABIX:45.94, TOPSPP:3256.83 },
+    tgtByCompany:{ TOP:1078.14, TLB:162.88, TPX:49.10, LABIX:47.71, TOPSPP:3327.33 }
+  },
+  voc:{
+    stacked:true,
+    data:{ TOP:[82.80,76.74,126.04], TLB:[0.81,0.77,0.68], TPX:[3.73,3.50,4.24], LABIX:[0.14,0.13,0.14], TOPSPP:[1.99,1.83,2.11] },
+    colors:{ TOP:'#27c47a', TLB:'#00b4d8', TPX:'#f4c430', LABIX:'#ff7043', TOPSPP:'#7c4dff' },
+    annTarget:1302,
+    leByCompany:{ TOP:1183.86, TLB:11.68, TPX:50.58, LABIX:1.63, TOPSPP:24.93 },
+    tgtByCompany:{ TOP:1210, TLB:12.56, TPX:52.16, LABIX:1.94, TOPSPP:25.33 }
+  },
+  waste:{
+    stacked:false,
+    data:[442.94,493.79,564.12],
+    colors:['#ff7043','#ff8a65','#ffab91'],
+    annTarget:10689.61,
+    leTotal:null, tgtTotal:10689.61
+  },
+  'waste-direct':{
+    stacked:false,
+    data:[255.53,407.71,360.32],
+    colors:['#e91e63','#f06292','#f48fb1'],
+    annTarget:6396.37,
+    leTotal:null, tgtTotal:6396.37
+  }
+};
+
+const fmt=(n,d=1)=>n==null?'—':(+n).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:0});
+const sumArr=a=>a.reduce((x,y)=>x+y,0);
+
+function getActualYTD(cfg){
+  return cfg.stacked ? Object.values(cfg.data).reduce((s,a)=>s+sumArr(a),0) : sumArr(cfg.data);
+}
+function getLETotal(cfg){
+  if(cfg.leTotal!=null) return cfg.leTotal;
+  if(cfg.leByCompany) return Object.values(cfg.leByCompany).reduce((a,b)=>a+b,0);
+  return null;
+}
+function getTgtTotal(cfg){
+  if(cfg.tgtByCompany) return Object.values(cfg.tgtByCompany).reduce((a,b)=>a+b,0);
+  return cfg.tgtTotal||cfg.annTarget;
+}
+
+// ─── YTD COMPARISON PANEL ─────────────────────────────
+function renderYTD(key){
+  const el=document.getElementById('ytd-'+key);
+  if(!el) return;
+  const cfg=CFG[key];
+  const act=getActualYTD(cfg);
+  const le=getLETotal(cfg);
+  const annTgt=cfg.annTarget;
+  const ytdTgt=annTgt/12*Q;
+
+  // col1: Actual YTD vs YTD Target
+  const actPct=act/ytdTgt*100;
+  const actGood=actPct<=100;
+  const ac=actGood?'#27c47a':'#ff7043';
+  const ab=actGood?'rgba(39,196,122,.18)':'rgba(255,112,67,.18)';
+
+  const col1=`<div class="ytd-col">
+    <div class="ytd-lbl">Actual YTD (Q1)</div>
+    <div class="ytd-val" style="color:${ac};">${fmt(act)}</div>
+    <div class="ytd-sub">YTD Target (3M): ${fmt(ytdTgt)}</div>
+    <div class="ytd-badge" style="background:${ab};color:${ac};">${actPct.toFixed(1)}% of YTD Target</div>
+    <div class="prog-track"><div class="prog-fill" style="width:${Math.min(actPct,100).toFixed(1)}%;background:${ac};"></div></div>
+  </div>`;
+
+  // col2: LE Full Year vs Annual Target
+  let col2;
+  if(le!=null){
+    const lePct=le/annTgt*100;
+    const leGood=lePct<=100;
+    const lc=leGood?'#00c9a7':'#ff7043';
+    const lb=leGood?'rgba(0,201,167,.18)':'rgba(255,112,67,.18)';
+    const diff=le-annTgt;
+    const diffStr=(diff>=0?'+':'')+fmt(Math.abs(diff))+(diff<0?' ต่ำกว่า Target':' เกิน Target');
+    col2=`<div class="ytd-col">
+      <div class="ytd-lbl">LE Full Year 2026</div>
+      <div class="ytd-val" style="color:${lc};">${fmt(le)}</div>
+      <div class="ytd-sub">Annual Target: ${fmt(annTgt)}</div>
+      <div class="ytd-badge" style="background:${lb};color:${lc};">${lePct.toFixed(1)}% of Annual Target</div>
+      <div class="prog-track"><div class="prog-fill" style="width:${Math.min(lePct,100).toFixed(1)}%;background:${lc};animation-delay:.2s;"></div></div>
+      <div style="font-size:10px;color:${lc};margin-top:4px;opacity:.75;">LE vs Target: ${diffStr}</div>
+    </div>`;
+  } else {
+    col2=`<div class="ytd-col" style="opacity:.35;">
+      <div class="ytd-lbl">LE Full Year 2026</div>
+      <div class="ytd-val" style="font-size:16px;color:rgba(255,255,255,.4);">—</div>
+      <div class="ytd-sub">ไม่มีข้อมูล LE</div>
+    </div>`;
+  }
+
+  // col3: Annual Target + % used
+  const usedPct=act/annTgt*100;
+  const col3=`<div class="ytd-col">
+    <div class="ytd-lbl">Annual Target 2026</div>
+    <div class="ytd-val" style="color:#f4c430;">${fmt(annTgt)}</div>
+    <div class="ytd-sub">YTD Target (3M): ${fmt(ytdTgt)}</div>
+    <div class="ytd-badge" style="background:rgba(244,196,48,.15);color:#f4c430;">ใช้แล้ว ${usedPct.toFixed(1)}% ของ Annual</div>
+    <div class="prog-track"><div class="prog-fill" style="width:${Math.min(usedPct,100).toFixed(1)}%;background:#f4c430;animation-delay:.35s;"></div></div>
+  </div>`;
+
+  el.innerHTML=col1+'<div class="ytd-div"></div>'+col2+'<div class="ytd-div"></div>'+col3;
+}
+
+// ─── LE vs TARGET CHIPS (per company) ─────────────────
+function renderChips(key){
+  const el=document.getElementById('chips-'+key);
+  if(!el) return;
+  const cfg=CFG[key];
+  if(!cfg.leByCompany) return;
+  const le=cfg.leByCompany, tgt=cfg.tgtByCompany;
+
+  let html=`<div style="width:100%;font-size:11px;color:rgba(255,255,255,.35);letter-spacing:.5px;margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.07);">
+    LE vs Target 2026 — รายบริษัท
+  </div>`;
+  Object.keys(le).forEach(c=>{
+    const lv=le[c], tv=tgt[c];
+    const pct=(lv/tv*100).toFixed(1);
+    const good=lv<=tv;
+    const col=good?'#00c9a7':'#ff7043';
+    const bg=good?'rgba(0,201,167,.10)':'rgba(255,112,67,.10)';
+    const diff=lv-tv;
+    const arrow=good?'▼':'▲';
+    html+=`<div class="chip" style="border-color:${col}22;">
+      <div class="chip-lbl">${c}</div>
+      <div class="chip-val" style="color:${col};">${fmt(lv)}</div>
+      <div class="chip-sub">Tgt: ${fmt(tv)}</div>
+      <div class="chip-diff" style="color:${col};">${arrow} ${pct}% <span style="font-weight:400;font-size:9px;opacity:.7;">(${diff>=0?'+':''}${fmt(diff)})</span></div>
+    </div>`;
+  });
+  el.innerHTML='<div class="chips-row" style="flex-wrap:wrap;">'+html+'</div>';
+  // fix: chips-row wrapper
+  el.innerHTML=`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:stretch;">${html}</div>`;
+}
+
+// ─── STACKED BARS ──────────────────────────────────────
+function renderStackedBars(key){
+  const el=document.getElementById('chart-'+key);
+  if(!el) return;
+  const cfg=CFG[key];
+  const {data,colors,annTarget}=cfg;
+  const cos=Object.keys(data);
+  const mTgt=annTarget/12;
+  let maxVal=0;
+  MONTHS.forEach((_,i)=>{
+    const t=cos.reduce((s,c)=>s+data[c][i],0);
+    if(t>maxVal) maxVal=t;
+  });
+  maxVal=Math.max(maxVal,mTgt)*1.22;
+
+  let html='';
+  MONTHS.forEach((mon,i)=>{
+    const total=cos.reduce((s,c)=>s+data[c][i],0);
+    const pct=(total/mTgt*100).toFixed(1);
+    html+=`<div class="chart-row"><div class="m-tag">${mon}</div><div class="bars-wrap">`;
+    cos.forEach(c=>{
+      const v=data[c][i];
+      if(v===0) return;
+      const w=(v/maxVal*100).toFixed(2);
+      const del=(i*.10+cos.indexOf(c)*.05).toFixed(2);
+      html+=`<div class="bar-row"><div class="bar-fill" style="width:${w}%;background:${colors[c]};animation-delay:${del}s;opacity:.88;"></div><div class="bv-label">${c}: ${fmt(v)}</div></div>`;
+    });
+    html+=`</div><div class="m-total"><div class="m-tot">${fmt(total)}</div><div class="m-pct">${pct}% M.Tgt</div></div></div>`;
+  });
+  const tw=(mTgt/maxVal*100).toFixed(2);
+  html+=`<div class="tgt-line"><div class="dashed-bar" style="width:${tw}%;" data-label="M.Target ${fmt(mTgt)}"></div></div>`;
+  el.innerHTML=html;
+}
+
+// ─── SIMPLE BARS ───────────────────────────────────────
+function renderSimpleBars(key){
+  const el=document.getElementById('chart-'+key);
+  if(!el) return;
+  const cfg=CFG[key];
+  const {data,colors,annTarget}=cfg;
+  const mTgt=annTarget/12;
+  const maxVal=Math.max(...data,mTgt)*1.22;
+
+  let html='';
+  data.forEach((v,i)=>{
+    const w=(v/maxVal*100).toFixed(2);
+    const pct=(v/mTgt*100).toFixed(1);
+    html+=`<div class="chart-row"><div class="m-tag">${MONTHS[i]}</div>
+      <div class="bars-wrap"><div class="bar-row" style="height:28px;">
+        <div class="bar-fill" style="width:${w}%;background:${colors[i]};animation-delay:${(i*.15).toFixed(2)}s;"></div>
+        <div class="bv-label" style="font-size:13px;font-weight:600;">${fmt(v)} ตัน</div>
+      </div></div>
+      <div class="m-total"><div class="m-tot">${fmt(v)}</div><div class="m-pct">${pct}% M.Tgt</div></div>
+    </div>`;
+  });
+  const tw=(mTgt/maxVal*100).toFixed(2);
+  html+=`<div class="tgt-line"><div class="dashed-bar" style="width:${tw}%;" data-label="M.Target ${fmt(mTgt)}"></div></div>`;
+  el.innerHTML=html;
+}
+
+// ─── RENDER ALL ────────────────────────────────────────
+['sox','nox','voc','waste','waste-direct'].forEach(key=>{
+  renderYTD(key);
+  renderChips(key);
+  if(CFG[key].stacked) renderStackedBars(key);
+  else renderSimpleBars(key);
+});
+</script>
+</body>
+</html>
